@@ -1,0 +1,20 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 14 Program 3: Update</title>
+</head>
+<body>
+
+<h1>Index 14 Program 3: Update</h1>
+
+<?php
+$conn = mysqli_connect('localhost', 'root', 'root', 'test_db');
+if($conn) {
+    $sql = "UPDATE users SET email='new@test.com' WHERE username='Umesh Ghimire'";
+    mysqli_query($conn, $sql);
+    echo "User Updated";
+} else { echo "DB not connected"; }
+?>
+
+</body>
+</html>

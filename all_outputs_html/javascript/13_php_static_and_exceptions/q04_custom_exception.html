@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 13 Program 4: Custom Exception</title>
+</head>
+<body>
+
+<h1>Index 13 Program 4: Custom Exception</h1>
+
+<?php
+class DivideByZeroException extends Exception {}
+try {
+    $denominator = 0;
+    if ($denominator == 0) {
+        throw new DivideByZeroException("Cannot divide by zero");
+    }
+} catch (DivideByZeroException $e) {
+    echo $e->getMessage();
+}
+?>
+
+</body>
+</html>

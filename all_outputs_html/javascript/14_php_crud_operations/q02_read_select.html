@@ -1,0 +1,21 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 14 Program 2: Read (Select)</title>
+</head>
+<body>
+
+<h1>Index 14 Program 2: Read (Select)</h1>
+
+<?php
+$conn = mysqli_connect('localhost', 'root', 'root', 'test_db');
+if($conn) {
+    $result = mysqli_query($conn, "SELECT * FROM users");
+    while($row = mysqli_fetch_assoc($result)) {
+        echo "ID: " . $row['id'] . " - Name: " . $row['username'] . "<br>";
+    }
+} else { echo "DB not connected"; }
+?>
+
+</body>
+</html>

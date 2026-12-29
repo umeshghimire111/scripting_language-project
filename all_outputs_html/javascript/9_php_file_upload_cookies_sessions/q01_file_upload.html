@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 9 Program 1: File Upload</title>
+</head>
+<body>
+
+<h1>Index 9 Program 1: File Upload</h1>
+
+<form action="" method="post" enctype="multipart/form-data">
+    Select image to upload:
+    <input type="file" name="fileToUpload">
+    <input type="submit" value="Upload" name="submit">
+</form>
+
+<?php
+if (isset($_POST["submit"])) {
+    if (move_uploaded_file($_FILES["fileToUpload"]["tmp_name"], "uploaded_" . $_FILES["fileToUpload"]["name"])) {
+        echo "File uploaded successfully.";
+    } else {
+        echo "Upload failed.";
+    }
+}
+?>
+
+</body>
+</html>

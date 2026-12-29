@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 13 Program 2: Static Property</title>
+</head>
+<body>
+
+<h1>Index 13 Program 2: Static Property</h1>
+
+<?php
+class Counter {
+    public static $count = 0;
+    function __construct() { self::$count++; }
+}
+new Counter();
+new Counter();
+echo Counter::$count;
+?>
+
+</body>
+</html>

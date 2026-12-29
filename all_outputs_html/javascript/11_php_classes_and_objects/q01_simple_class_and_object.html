@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 11 Program 1: Simple Class &amp; Object</title>
+</head>
+<body>
+
+<h1>Index 11 Program 1: Simple Class &amp; Object</h1>
+
+<?php
+class Car {
+    public $color;
+    public function setColor($c) { $this->color = $c; }
+    public function getColor() { return $this->color; }
+}
+$myCar = new Car();
+$myCar->setColor("Red");
+echo $myCar->getColor();
+?>
+
+</body>
+</html>

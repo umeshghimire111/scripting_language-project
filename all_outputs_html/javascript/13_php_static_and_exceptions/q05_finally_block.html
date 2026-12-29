@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 13 Program 5: Finally Block</title>
+</head>
+<body>
+
+<h1>Index 13 Program 5: Finally Block</h1>
+
+<?php
+try {
+    echo "Trying...<br>";
+    throw new Exception("Error");
+} catch(Exception $e) {
+    echo "Caught: " . $e->getMessage() . "<br>";
+} finally {
+    echo "Finally block always runs.";
+}
+?>
+
+</body>
+</html>

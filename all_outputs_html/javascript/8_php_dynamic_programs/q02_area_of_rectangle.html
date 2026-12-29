@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area of Rectangle</title>
+</head>
+<body>
+    <form action="" method="post">
+        Enter the Length of Rectangle: <input type="text" name="length"><br><br>
+        Enter the Breadth of Rectangle: <input type="text" name="breadth"><br><br>
+        <input type="submit" name="submit" value="Find Area">
+    </form>
+    <?php
+    if(isset($_POST['submit']))
+    {
+        $length = $_POST['length'];
+        $breadth = $_POST['breadth'];
+        $area = $length * $breadth;
+        echo "The area of the rectangle is: $area";
+    }
+    ?>
+</body>
+</html>

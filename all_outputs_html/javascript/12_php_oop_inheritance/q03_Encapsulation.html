@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 12 Program 1</title>
+</head>
+<body>
+
+<h1>Index 12 Program 1: Encapsulation</h1>
+
+<?php
+class Student {
+    private $name;
+
+    public function setName($n) {
+        $this->name = $n;
+    }
+
+    public function getName() {
+        return $this->name;
+    }
+}
+
+$s = new Student();
+$s->setName("Ram");
+echo "Student Name: " . $s->getName();
+?>
+
+</body>
+</html>

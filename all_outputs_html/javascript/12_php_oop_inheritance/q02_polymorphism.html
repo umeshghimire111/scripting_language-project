@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 12 Program 2: Polymorphism</title>
+</head>
+<body>
+
+<h1>Index 12 Program 2: Polymorphism</h1>
+
+<?php
+class Shape {
+    public function draw() { echo "Drawing shape"; }
+}
+class Circle extends Shape {
+    public function draw() { echo "Drawing Circle"; }
+}
+class Square extends Shape {
+    public function draw() { echo "Drawing Square"; }
+}
+$shapes = [new Circle(), new Square()];
+foreach($shapes as $s) { $s->draw(); echo "<br>"; }
+?>
+
+</body>
+</html>

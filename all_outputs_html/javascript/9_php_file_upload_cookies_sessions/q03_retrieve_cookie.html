@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 9 Program 3: Retrieve a Cookie</title>
+</head>
+<body>
+
+<h1>Index 9 Program 3: Retrieve a Cookie</h1>
+
+<?php
+if(isset($_COOKIE["user"])) {
+    echo "Welcome back, " . $_COOKIE["user"];
+} else {
+    echo "User is not recognized.";
+}
+?>
+
+</body>
+</html>

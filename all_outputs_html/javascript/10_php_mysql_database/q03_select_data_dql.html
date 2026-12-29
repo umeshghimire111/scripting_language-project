@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 10 Program 3: DQL (Select Data)</title>
+</head>
+<body>
+
+<h1>Index 10 Program 3: DQL (Select Data)</h1>
+
+<?php
+$conn = mysqli_connect('localhost', 'root', 'root', 'test_db');
+if($conn) {
+    $sql = "SELECT id, name FROM students";
+    $result = mysqli_query($conn, $sql);
+    while($row = mysqli_fetch_assoc($result)) {
+        echo "Name: " . $row["name"] . "<br>";
+    }
+} else { echo "DB not connected"; }
+?>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 14 Program 1: Create (Insert)</title>
+</head>
+<body>
+
+<h1>Index 14 Program 1: Create (Insert)</h1>
+
+<?php
+$conn = mysqli_connect('localhost', 'root', 'root', 'test_db');
+if($conn) {
+    $sql = "INSERT INTO users (username, email) VALUES ('Umesh Ghimire', 'umeshghimire@test.com')";
+    mysqli_query($conn, $sql);
+    echo "User Added";
+} else { echo "DB not connected"; }
+?>
+
+</body>
+</html>

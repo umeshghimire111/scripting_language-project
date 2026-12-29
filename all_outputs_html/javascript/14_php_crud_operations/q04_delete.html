@@ -1,0 +1,20 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 14 Program 4: Delete</title>
+</head>
+<body>
+
+<h1>Index 14 Program 4: Delete</h1>
+
+<?php
+$conn = mysqli_connect('localhost', 'root', 'root', 'test_db');
+if($conn) {
+    $sql = "DELETE FROM users WHERE username='Umesh Ghimire'";
+    mysqli_query($conn, $sql);
+    echo "User Deleted";
+} else { echo "DB not connected"; }
+?>
+
+</body>
+</html>

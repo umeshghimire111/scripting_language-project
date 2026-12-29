@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Positive, Negative or Zero</title>
+</head>
+<body>
+    <form action="" method="post">
+        Enter a Number: <input type="text" name="num"><br><br>
+        <input type="submit" name="submit" value="Check">
+    </form>
+    <?php
+    if(isset($_POST['submit']))
+    {
+        $num = $_POST['num'];
+        if($num > 0)
+            echo "$num is a Positive Number";
+        else if($num < 0)
+            echo "$num is a Negative Number";
+        else
+            echo "$num is Zero";
+    }
+    ?>
+</body>
+</html>

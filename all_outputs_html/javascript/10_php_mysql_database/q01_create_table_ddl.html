@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Index 10 Program 1: DDL (Create Table)</title>
+</head>
+<body>
+
+<h1>Index 10 Program 1: DDL (Create Table)</h1>
+
+<?php
+$conn = mysqli_connect('localhost', 'root', 'root', 'test_db');
+if($conn) {
+    $sql = "CREATE TABLE IF NOT EXISTS students (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50), age INT)";
+    if (mysqli_query($conn, $sql)) echo "Table created successfully";
+} else { echo "DB not connected"; }
+?>
+
+</body>
+</html>
