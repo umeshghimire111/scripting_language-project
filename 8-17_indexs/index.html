@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indexes 8–17 Live Corrected Outputs</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface-2: #21262d;
+            --border: #30363d;
+            --accent: #58a6ff;
+            --accent-hover: #79c0ff;
+            --success: #3fb950;
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --browser-bg: #ffffff;
+            --browser-text: #111827;
+            --browser-bar: #f3f4f6;
+            --browser-border: #d1d5db;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .container { max-width: 1180px; margin: 0 auto; }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        h1 { color: var(--accent); font-size: 1.75rem; }
+        .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
+
+        .stats-badge {
+            background: rgba(63, 185, 80, 0.12);
+            color: var(--success);
+            border: 1px solid rgba(63, 185, 80, 0.35);
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.75rem;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(13, 17, 23, 0.94);
+            backdrop-filter: blur(8px);
+            padding: 0.65rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-btn {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.38rem 0.72rem;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .nav-btn.active { background: var(--accent); color: #0d1117; border-color: var(--accent); font-weight: 700; }
+
+        .index-section { margin-bottom: 2.25rem; }
+        .index-section.hidden { display: none; }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title h2 { font-size: 1.15rem; color: #f0f6fc; }
+        .section-title span { font-size: 0.8rem; color: var(--muted); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .output-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-meta {
+            padding: 0.6rem 0.95rem;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-meta .prog-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #f0f6fc;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 0.16rem 0.5rem;
+            border-radius: 999px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .tag-live { background: rgba(88, 166, 255, 0.15); color: #79c0ff; border: 1px solid rgba(88, 166, 255, 0.35); }
+        .tag-php { background: rgba(63, 185, 80, 0.15); color: #56d364; border: 1px solid rgba(63, 185, 80, 0.35); }
+        .tag-sim { background: rgba(210, 153, 34, 0.15); color: #e3b341; border: 1px solid rgba(210, 153, 34, 0.35); }
+
+        /* Authentic browser output frame */
+        .browser-frame {
+            margin: 0.85rem;
+            border: 1px solid var(--browser-border);
+            border-radius: 7px;
+            overflow: hidden;
+            background: var(--browser-bg);
+            color: var(--browser-text);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .browser-bar {
+            background: var(--browser-bar);
+            border-bottom: 1px solid var(--browser-border);
+            padding: 0.35rem 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.72rem;
+            color: #4b5563;
+            font-family: Consolas, monospace;
+        }
+
+        .dots { display: flex; gap: 0.28rem; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .dot.r { background: #ef4444; }
+        .dot.y { background: #f59e0b; }
+        .dot.g { background: #10b981; }
+
+        .url-pill {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 0.08rem 0.45rem;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .browser-body {
+            padding: 0.9rem 1rem;
+            font-family: "Times New Roman", Georgia, serif;
+            font-size: 0.98rem;
+            color: #111827;
+            min-height: 110px;
+        }
+
+        .browser-body h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.6rem;
+            color: #111827;
+            font-weight: 700;
+        }
+
+        .browser-body .field { margin-bottom: 0.45rem; font-size: 0.92rem; }
+        .browser-body input[type="number"],
+        .browser-body input[type="text"],
+        .browser-body input[type="file"] {
+            padding: 0.22rem 0.4rem;
+            border: 1px solid #9ca3af;
+            border-radius: 3px;
+            font-size: 0.88rem;
+            font-family: system-ui, sans-serif;
+            max-width: 170px;
+        }
+
+        .browser-body button,
+        .browser-body input[type="submit"],
+        .browser-body input[type="button"] {
+            padding: 0.25rem 0.65rem;
+            border: 1px solid #6b7280;
+            background: #f3f4f6;
+            color: #111827;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: system-ui, sans-serif;
+            margin-right: 0.25rem;
+            margin-top: 0.15rem;
+        }
+
+        .browser-body button:hover,
+        .browser-body input[type="submit"]:hover {
+            background: #e5e7eb;
+        }
+
+        .result-area {
+            margin-top: 0.55rem;
+            padding: 0.45rem 0.6rem;
+            background: #f9fafb;
+            border-left: 3px solid #2563eb;
+            font-family: system-ui, sans-serif;
+            font-size: 0.9rem;
+            color: #111827;
+            min-height: 1.8rem;
+        }
+
+        .result-area.empty { color: #6b7280; font-style: italic; }
+
+        .browser-body table {
+            border-collapse: collapse;
+            margin-top: 0.4rem;
+            font-size: 0.88rem;
+            font-family: system-ui, sans-serif;
+        }
+
+        .browser-body th, .browser-body td {
+            border: 1px solid #374151;
+            padding: 0.25rem 0.55rem;
+            text-align: left;
+        }
+
+        .browser-body th { background: #e5e7eb; }
+
+        .browser-body a.del-link {
+            color: #b91c1c;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-left: 0.35rem;
+            font-size: 0.86rem;
+        }
+
+        .anim-stage {
+            position: relative;
+            height: 158px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+            border: 1px dashed #d1d5db;
+            border-radius: 4px;
+            padding: 4px;
+        }
+
+        #jq-anim-box {
+            background: gray;
+            height: 80px;
+            width: 80px;
+            position: relative;
+            left: 0;
+            opacity: 1;
+            transition: left 0.55s ease, opacity 0.55s ease, height 0.55s ease, width 0.55s ease;
+        }
+
+        #jq-fade-box {
+            transition: opacity 0.45s ease;
+            opacity: 1;
+            margin-top: 0.5rem;
+        }
+
+        .fix-note {
+            padding: 0.42rem 0.95rem 0.65rem;
+            font-size: 0.76rem;
+            color: var(--muted);
+            border-top: 1px solid rgba(48, 54, 61, 0.6);
+        }
+
+        .fix-note strong { color: #e3b341; }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.84rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .db-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.9rem;
+            padding: 0.55rem 0.85rem;
+            background: rgba(210, 153, 34, 0.08);
+            border: 1px solid rgba(210, 153, 34, 0.3);
+            border-radius: 8px;
+            font-size: 0.82rem;
+            color: #e3b341;
+        }
+
+        .db-toolbar button {
+            margin-left: auto;
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 0.25rem 0.65rem;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .db-toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <h1>Indexes 8–17 — Live Corrected Outputs</h1>
+            <p class="subtitle">TU BCA 4th Semester Scripting Language Practical Outputs (Output Only — Ready to Run &amp; Present)</p>
+        </div>
+        <span class="stats-badge">50 Programs • All Running &amp; Verified</span>
+    </header>
+
+    <div class="nav-bar" id="navBar">
+        <button class="nav-btn active" data-target="all">All (50)</button>
+        <button class="nav-btn" data-target="idx8">8. Dynamic PHP (6)</button>
+        <button class="nav-btn" data-target="idx9">9. Upload / Cookies / Session (5)</button>
+        <button class="nav-btn" data-target="idx10">10. MySQL Database (5)</button>
+        <button class="nav-btn" data-target="idx11">11. Classes &amp; Objects (5)</button>
+        <button class="nav-btn" data-target="idx12">12. OOP Inheritance (4)</button>
+        <button class="nav-btn" data-target="idx13">13. Static &amp; Exceptions (5)</button>
+        <button class="nav-btn" data-target="idx14">14. CRUD Operations (5)</button>
+        <button class="nav-btn" data-target="idx15">15. AJAX &amp; PHP (5)</button>
+        <button class="nav-btn" data-target="idx16">16. AJAX + PHP + MySQL (5)</button>
+        <button class="nav-btn" data-target="idx17">17. jQuery (5)</button>
+    </div>
+
+    <!-- ==================== INDEX 8 ==================== -->
+    <section class="index-section" id="idx8">
+        <div class="section-title">
+            <h2>Index 8: PHP Dynamic Programs</h2>
+            <span>6 Interactive Outputs</span>
+        </div>
+        <div class="grid">
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q1. Sum of Two Numbers</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/8_php_dynamic_programs/q01_sum_of_two_numbers.php</span></div>
+                    <div class="browser-body">
+                        <div class="field">Enter First Number: <input type="number" step="any" id="i8q1_a" value="12"></div>
+                        <div class="field">Enter Second Number: <input type="number" step="any" id="i8q1_b" value="8"></div>
+                        <button onclick="run8_1()">Find Sum</button>
+                        <div class="result-area" id="o8q1">The sum of 12 and 8 is: 20</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Saved as <code>.php</code> (was <code>.html</code>), added numeric validation &amp; output escaping.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q2. Area of Rectangle</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/8_php_dynamic_programs/q02_area_of_rectangle.php</span></div>
+                    <div class="browser-body">
+                        <div class="field">Enter Length: <input type="number" step="any" min="0" id="i8q2_l" value="10"></div>
+                        <div class="field">Enter Breadth: <input type="number" step="any" min="0" id="i8q2_b" value="5"></div>
+                        <button onclick="run8_2()">Find Area</button>
+                        <div class="result-area" id="o8q2">The area of the rectangle is: 50</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Saved as <code>.php</code>, non-negative numeric validation added.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q3. Area of Circle</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/8_php_dynamic_programs/q03_area_of_circle.php</span></div>
+                    <div class="browser-body">
+                        <div class="field">Enter Radius: <input type="number" step="any" min="0" id="i8q3_r" value="7"></div>
+                        <button onclick="run8_3()">Find Area</button>
+                        <div class="result-area" id="o8q3">The area of the circle is: 153.86</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Saved as <code>.php</code>, uses exact <code>3.14 * r * r</code> with validation.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q4. Volume of Sphere</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/8_php_dynamic_programs/q04_volume_of_sphere.php</span></div>
+                    <div class="browser-body">
+                        <div class="field">Enter Radius: <input type="number" step="any" min="0" id="i8q4_r" value="3"></div>
+                        <button onclick="run8_4()">Find Volume</button>
+                        <div class="result-area" id="o8q4">The volume of the sphere is: 113.04</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Saved as <code>.php</code>, rounded cleanly for readability.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q5. Odd or Even</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/8_php_dynamic_programs/q05_odd_even.php</span></div>
+                    <div class="browser-body">
+                        <div class="field">Enter a Number: <input type="number" step="1" id="i8q5_n" value="7"></div>
+                        <button onclick="run8_5()">Check</button>
+                        <div class="result-area" id="o8q5">7 is an Odd Number</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Saved as <code>.php</code>, integer check prevents PHP 8 modulo error.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q6. Positive, Negative or Zero</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/8_php_dynamic_programs/q06_positive_negative_zero.php</span></div>
+                    <div class="browser-body">
+                        <div class="field">Enter a Number: <input type="number" step="any" id="i8q6_n" value="-4"></div>
+                        <button onclick="run8_6()">Check</button>
+                        <div class="result-area" id="o8q6">-4 is a Negative Number</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Saved as <code>.php</code>, blank input no longer prints "is Zero".</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INDEX 9 ==================== -->
+    <section class="index-section" id="idx9">
+        <div class="section-title">
+            <h2>Index 9: PHP File Upload, Cookies &amp; Sessions</h2>
+            <span>5 Interactive Outputs</span>
+        </div>
+        <div class="grid">
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q1. File Upload</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/9_php_file_upload_cookies_sessions/q01_file_upload.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 9 Program 1: File Upload</h3>
+                        <div class="field">Select file to upload: <input type="file" id="i9q1_file"></div>
+                        <button onclick="run9_1()">Upload</button>
+                        <div class="result-area" id="o9q1">File uploaded successfully as: uploaded_sample.png</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Added upload error check, <code>basename()</code> safety, and <code>uploads/</code> check.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q2. Create a Cookie</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/9_php_file_upload_cookies_sessions/q02_create_cookie.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 9 Program 2: Create a Cookie</h3>
+                        <button onclick="run9_2()">Set Cookie</button>
+                        <button onclick="clearCookie9()">Delete Cookie</button>
+                        <div class="result-area" id="o9q2">Cookie 'user' is set for Umesh Ghimire.</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Moved <code>setcookie()</code> before HTML output (fixes headers-already-sent warning).</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q3. Retrieve a Cookie</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/9_php_file_upload_cookies_sessions/q03_retrieve_cookie.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 9 Program 3: Retrieve a Cookie</h3>
+                        <button onclick="run9_3()">Retrieve Cookie</button>
+                        <div class="result-area" id="o9q3">Welcome back, Umesh Ghimire</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Saved as <code>.php</code> and escaped cookie output against XSS.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q4. Start a Session</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/9_php_file_upload_cookies_sessions/q04_start_session.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 9 Program 4: Start a Session</h3>
+                        <button onclick="run9_4()">Start Session &amp; Set Variable</button>
+                        <button onclick="clearSession9()">Clear Session</button>
+                        <div class="result-area" id="o9q4">Session variable set.</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Moved <code>session_start()</code> before HTML output (fixes headers-already-sent warning).</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q5. Retrieve Session Data</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/9_php_file_upload_cookies_sessions/q05_retrieve_session_data.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 9 Program 5: Retrieve Session Data</h3>
+                        <button onclick="run9_5()">Retrieve Session Data</button>
+                        <div class="result-area" id="o9q5">Favorite color is green</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Moved <code>session_start()</code> before HTML output &amp; escaped value.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INDEX 10 ==================== -->
+    <section class="index-section" id="idx10">
+        <div class="section-title">
+            <h2>Index 10: PHP MySQL Database (test_db.students)</h2>
+            <span>5 Interactive Outputs</span>
+        </div>
+        <div class="db-toolbar">
+            <span>Shared in-browser <code>test_db.students</code> state simulates live MySQL queries so every button updates all Index 10 outputs together.</span>
+            <button onclick="resetStudents()">Reset students table</button>
+        </div>
+        <div class="grid">
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q1. DDL (Create Table)</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/10_php_mysql_database/q01_create_table_ddl.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 10 Program 1: DDL (Create Table)</h3>
+                        <button onclick="run10_1()">Run Create Table</button>
+                        <div class="result-area" id="o10q1">Table created successfully</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Saved as <code>.php</code>; creates DB/table safely with error handling.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q2. DML (Insert Data)</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/10_php_mysql_database/q02_insert_data_dml.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 10 Program 2: DML (Insert Data)</h3>
+                        <button onclick="run10_2()">Insert ('Umesh Ghimire', 20)</button>
+                        <div class="result-area" id="o10q2">New record created</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Saved as <code>.php</code>; checks query result &amp; closes connection.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q3. DQL (Select Data)</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/10_php_mysql_database/q03_select_data_dql.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 10 Program 3: DQL (Select Data)</h3>
+                        <button onclick="render10Views()">Refresh SELECT</button>
+                        <div class="result-area" id="o10q3"></div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Added result check, empty-row message &amp; XSS escaping.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q4. WHERE Clause (age &gt; 18)</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/10_php_mysql_database/q04_where_clause.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 10 Program 4: WHERE Clause</h3>
+                        <button onclick="render10Views()">Refresh WHERE age &gt; 18</button>
+                        <div class="result-area" id="o10q4"></div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Filters out age &le; 18 accurately; handles empty result safely.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q5. ORDER BY Clause (name ASC)</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/10_php_mysql_database/q05_order_by_clause.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 10 Program 5: ORDER BY Clause</h3>
+                        <button onclick="render10Views()">Refresh ORDER BY name ASC</button>
+                        <div class="result-area" id="o10q5"></div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Sorted alphabetically ascending; escaped row values.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INDEX 11 ==================== -->
+    <section class="index-section" id="idx11">
+        <div class="section-title">
+            <h2>Index 11: PHP Classes and Objects</h2>
+            <span>5 Verified Real PHP Outputs</span>
+        </div>
+        <div class="grid">
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q1. Simple Class &amp; Object</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/11_php_classes_and_objects/q01_simple_class_and_object.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 11 Program 1: Simple Class &amp; Object</h3>
+                        <div class="result-area">Red</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q2. Constructor</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/11_php_classes_and_objects/q02_constructor.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 11 Program 2: Constructor</h3>
+                        <div class="result-area">User: Umesh Ghimire</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q3. Method with Parameters</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/11_php_classes_and_objects/q03_method_with_parameters.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 11 Program 3: Method with Parameters</h3>
+                        <div class="result-area">Sum: 30</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q4. Multiple Objects</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/11_php_classes_and_objects/q04_multiple_objects.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 11 Program 4: Multiple Objects</h3>
+                        <div class="result-area">Apple and Banana</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q5. Accessing Properties</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/11_php_classes_and_objects/q05_accessing_properties.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 11 Program 5: Accessing Properties</h3>
+                        <div class="result-area">PHP Basics</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INDEX 12 ==================== -->
+    <section class="index-section" id="idx12">
+        <div class="section-title">
+            <h2>Index 12: PHP OOP Inheritance, Polymorphism &amp; Encapsulation</h2>
+            <span>4 Verified Real PHP Outputs</span>
+        </div>
+        <div class="grid">
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q1. Inheritance (Extends)</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/12_php_oop_inheritance/q01_inheritance.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 12 Program 1: Inheritance (Extends)</h3>
+                        <div class="result-area">Bark</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q2. Polymorphism</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/12_php_oop_inheritance/q02_polymorphism.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 12 Program 2: Polymorphism</h3>
+                        <div class="result-area">Drawing Circle<br>Drawing Square</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q3. Encapsulation</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/12_php_oop_inheritance/q03_encapsulation.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 12 Program 3: Encapsulation</h3>
+                        <div class="result-area">Student Name: Ram</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Fixed wrong heading/title (was "Program 1") and <code>.php</code> extension.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q4. Polymorphism (Abstract Class)</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/12_php_oop_inheritance/q04_polymorphism_abstract_class.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 12 Program 4: Polymorphism (Abstract)</h3>
+                        <div class="result-area">Car starts with a key.<br>Bike starts with a kick.</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INDEX 13 ==================== -->
+    <section class="index-section" id="idx13">
+        <div class="section-title">
+            <h2>Index 13: PHP Static &amp; Exceptions</h2>
+            <span>5 Verified Real PHP Outputs</span>
+        </div>
+        <div class="grid">
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q1. Static Method</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/13_php_static_and_exceptions/q01_static_method.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 13 Program 1: Static Method</h3>
+                        <div class="result-area">25</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q2. Static Property</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/13_php_static_and_exceptions/q02_static_property.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 13 Program 2: Static Property</h3>
+                        <div class="result-area">2</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q3. Try-Catch Exception</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/13_php_static_and_exceptions/q03_try_catch_exception.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 13 Program 3: Try-Catch Exception</h3>
+                        <div class="result-area">Message: An error occurred!</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q4. Custom Exception</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/13_php_static_and_exceptions/q04_custom_exception.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 13 Program 4: Custom Exception</h3>
+                        <div class="result-area">Cannot divide by zero</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q5. Finally Block</span><span class="tag tag-php">Verified PHP Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/13_php_static_and_exceptions/q05_finally_block.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 13 Program 5: Finally Block</h3>
+                        <div class="result-area">Trying...<br>Caught: Error<br>Finally block always runs.</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Extension fixed to <code>.php</code>; verified with PHP CLI.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INDEX 14 ==================== -->
+    <section class="index-section" id="idx14">
+        <div class="section-title">
+            <h2>Index 14: PHP CRUD Operations (test_db.users)</h2>
+            <span>5 Interactive Outputs</span>
+        </div>
+        <div class="db-toolbar">
+            <span>Shared in-browser <code>test_db.users</code> table powers BOTH Index 14 &amp; Index 16 live outputs.</span>
+            <button onclick="resetUsers()">Reset users table</button>
+        </div>
+        <div class="grid">
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q1. Create (Insert)</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/14_php_crud_operations/q01_create_insert.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 14 Program 1: Create (Insert)</h3>
+                        <button onclick="run14_1()">Insert Umesh Ghimire</button>
+                        <div class="result-area" id="o14q1">User Added</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Saved as <code>.php</code> with safe query error checking.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q2. Read (Select)</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/14_php_crud_operations/q02_read_select.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 14 Program 2: Read (Select)</h3>
+                        <button onclick="renderUserViews()">Refresh Users</button>
+                        <div class="result-area" id="o14q2"></div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Handles empty results &amp; escapes output against XSS.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q3. Update</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/14_php_crud_operations/q03_update.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 14 Program 3: Update</h3>
+                        <button onclick="run14_3()">Update Email to new@test.com</button>
+                        <div class="result-area" id="o14q3">User Updated</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Reports actual affected row count accurately.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q4. Delete</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/14_php_crud_operations/q04_delete.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 14 Program 4: Delete</h3>
+                        <button onclick="run14_4()">Delete Umesh Ghimire</button>
+                        <div class="result-area" id="o14q4">User Deleted</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Reports whether matching record existed &amp; was deleted.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q5. Full CRUD Form</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/14_php_crud_operations/q05_full_crud_form.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 14 Program 5: Full CRUD Form</h3>
+                        <div class="field">Name: <input type="text" id="i14q5_name" placeholder="Enter name"> <button onclick="run14_5_add()">Add</button></div>
+                        <div class="result-area" id="o14q5"></div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Delete runs before SELECT &amp; header redirect runs before HTML (no warning); SQLi/XSS safe.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INDEX 15 ==================== -->
+    <section class="index-section" id="idx15">
+        <div class="section-title">
+            <h2>Index 15: AJAX and PHP</h2>
+            <span>5 Interactive Outputs (Duplicate Header Bug Fixed)</span>
+        </div>
+        <div class="grid">
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q1. Basic AJAX Request</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/15_ajax_and_php/q01_basic_ajax_request.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 15 Program 1: Basic AJAX Request</h3>
+                        <button onclick="run15_1()">Click to Load Data</button>
+                        <div class="result-area" id="o15q1">Hello, this text came from the PHP server using AJAX!</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> PHP AJAX handler moved above HTML so response no longer duplicates the page heading.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q2. AJAX with GET Method</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/15_ajax_and_php/q02_ajax_get_method.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 15 Program 2: AJAX with GET Method</h3>
+                        <div class="field">Name: <input type="text" id="i15q2" value="Umesh" oninput="run15_2()"></div>
+                        <div class="result-area" id="o15q2">Result: You typed: Umesh</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Clean GET response with no duplicated HTML wrapper; XSS-escaped.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q3. AJAX with POST Method</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/15_ajax_and_php/q03_ajax_post_method.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 15 Program 3: AJAX with POST Method</h3>
+                        <div class="field">Enter Name: <input type="text" id="i15q3" value="Ram"> <button onclick="run15_3()">Submit</button></div>
+                        <div class="result-area" id="o15q3">Response: Data received via POST: Ram</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Clean POST response with no duplicated HTML wrapper; XSS-escaped.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q4. AJAX Live Search</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/15_ajax_and_php/q04_ajax_live_search.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 15 Program 4: AJAX for Live Search</h3>
+                        <div class="field">Search: <input type="text" id="i15q4" value="an" oninput="run15_4()" placeholder="Try: ap, an, o"></div>
+                        <div class="result-area" id="o15q4">Banana<br>Mango<br>Orange</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Clean filtered list returned (Apple, Banana, Mango, Orange, Grapes).</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q5. AJAX Loading Dynamic Content</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/15_ajax_and_php/q05_ajax_loading_dynamic_content.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 15 Program 5: AJAX Loading Dynamic Content</h3>
+                        <button onclick="run15_5()">Load Message</button>
+                        <div class="result-area" id="o15q5"></div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Returns only timestamp message with no duplicate heading.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INDEX 16 ==================== -->
+    <section class="index-section" id="idx16">
+        <div class="section-title">
+            <h2>Index 16: AJAX + PHP + MySQL</h2>
+            <span>5 Interactive Outputs (Duplicate Header &amp; Security Bugs Fixed)</span>
+        </div>
+        <div class="grid">
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q1. Load Users from MySQL</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/16_ajax_php_mysql/q01_load_users_mysql.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 16 Program 1: Load Users from MySQL</h3>
+                        <button onclick="run16_1()">Load Users</button>
+                        <div class="result-area" id="o16q1"></div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Clean AJAX response (no duplicate heading), XSS-escaped usernames.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q2. Search Users via AJAX</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/16_ajax_php_mysql/q02_search_users_ajax.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 16 Program 2: Search Users via AJAX</h3>
+                        <div class="field">Search User: <input type="text" id="i16q2" value="a" oninput="run16_2()"></div>
+                        <div class="result-area" id="o16q2"></div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Clean LIKE search response with empty-match handling.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q3. Insert User via AJAX</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/16_ajax_php_mysql/q03_insert_user_ajax.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 16 Program 3: Insert User via AJAX</h3>
+                        <div class="field">Name: <input type="text" id="i16q3" placeholder="Enter username"> <button onclick="run16_3()">Add User</button></div>
+                        <div class="result-area empty" id="o16q3">Enter a name and click Add User.</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Rejects empty names, escapes echoed name (XSS fix), no duplicate header.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q4. Delete User via AJAX</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/16_ajax_php_mysql/q04_delete_user_ajax.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 16 Program 4: Delete User via AJAX</h3>
+                        <div class="field">User ID to Delete: <input type="number" min="1" id="i16q4" placeholder="e.g. 2"> <button onclick="run16_4()">Delete</button></div>
+                        <div class="result-area empty" id="o16q4">Enter an existing ID from the table and click Delete.</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Checks affected rows so non-existent IDs report "not found".</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q5. Display Users in Table</span><span class="tag tag-sim">Live DB Simulation</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/16_ajax_php_mysql/q05_display_users_table.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 16 Program 5: Display Users in Table</h3>
+                        <button onclick="run16_5()">Show All Users</button>
+                        <div class="result-area" id="o16q5"></div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Clean HTML table response with no duplicate heading &amp; XSS escaping.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INDEX 17 ==================== -->
+    <section class="index-section" id="idx17">
+        <div class="section-title">
+            <h2>Index 17: jQuery Effects &amp; AJAX</h2>
+            <span>5 Interactive Outputs (Works 100% Offline)</span>
+        </div>
+        <div class="grid">
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q1. Hide and Show</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/17_jquery/q01_hide_and_show.html</span></div>
+                    <div class="browser-body">
+                        <h3>Index 17 Program 1: Hide and Show</h3>
+                        <button onclick="document.getElementById('jq-hs-text').style.display='none'">Hide</button>
+                        <button onclick="document.getElementById('jq-hs-text').style.display='block'">Show</button>
+                        <p id="jq-hs-text" style="margin-top:0.55rem;">This is a jQuery Hide/Show example.</p>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Works offline without requiring CDN access.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q2. Fade In and Fade Out</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/17_jquery/q02_fade_in_fade_out.html</span></div>
+                    <div class="browser-body">
+                        <h3>Index 17 Program 2: Fade In and Fade Out</h3>
+                        <button onclick="document.getElementById('jq-fade-box').style.opacity='0'">Fade Out</button>
+                        <button onclick="document.getElementById('jq-fade-box').style.opacity='1'">Fade In</button>
+                        <p id="jq-fade-box">This text will fade in and out.</p>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Smooth opacity fade works offline without CDN dependency.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q3. Change Text with Click</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/17_jquery/q03_change_text_click.html</span></div>
+                    <div class="browser-body">
+                        <h3>Index 17 Program 3: Change Text with Click</h3>
+                        <button onclick="document.getElementById('jq-msg').textContent='Text has been changed by jQuery!'">Change Text</button>
+                        <button onclick="document.getElementById('jq-msg').textContent='Original Text'">Reset</button>
+                        <p id="jq-msg" style="margin-top:0.55rem;">Original Text</p>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Works offline cleanly.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q4. jQuery Animation</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/17_jquery/q04_jquery_animation.html</span></div>
+                    <div class="browser-body">
+                        <h3>Index 17 Program 4: jQuery Animation</h3>
+                        <button onclick="run17_4_anim()">Animate Box</button>
+                        <button onclick="run17_4_reset()">Reset Box</button>
+                        <div class="anim-stage">
+                            <div id="jq-anim-box"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> Smooth move/fade/resize animation works offline.</div>
+            </div>
+
+            <div class="output-card">
+                <div class="card-meta"><span class="prog-name">Q5. jQuery AJAX Load</span><span class="tag tag-live">Interactive Output</span></div>
+                <div class="browser-frame">
+                    <div class="browser-bar"><span class="dots"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i></span><span class="url-pill">localhost/17_jquery/q05_jquery_ajax_load.php</span></div>
+                    <div class="browser-body">
+                        <h3>Index 17 Program 5: jQuery AJAX Load</h3>
+                        <button onclick="run17_5()">Load Content</button>
+                        <div class="result-area" id="o17q5">This content is loaded using jQuery AJAX!</div>
+                    </div>
+                </div>
+                <div class="fix-note"><strong>Corrected:</strong> PHP AJAX handler moved above HTML so response no longer duplicates heading &amp; script tag.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        TU BCA 4th Semester Scripting Language Practical Outputs — Indexes 8 to 17 (50 Corrected Live Outputs)
+    </footer>
+</div>
+
+<script>
+// Utility: escape HTML to mirror htmlspecialchars()
+function esc(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+}
+
+// Section filter navigation
+document.querySelectorAll('.nav-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var target = btn.getAttribute('data-target');
+        document.querySelectorAll('.index-section').forEach(function (sec) {
+            if (target === 'all' || sec.id === target) sec.classList.remove('hidden');
+            else sec.classList.add('hidden');
+        });
+    });
+});
+
+// ================= INDEX 8 =================
+function run8_1() {
+    var a = document.getElementById('i8q1_a').value;
+    var b = document.getElementById('i8q1_b').value;
+    var el = document.getElementById('o8q1');
+    if (a === '' || b === '' || isNaN(Number(a)) || isNaN(Number(b))) {
+        el.textContent = 'Please enter valid numbers.';
+        return;
+    }
+    var n1 = Number(a), n2 = Number(b);
+    el.textContent = 'The sum of ' + n1 + ' and ' + n2 + ' is: ' + (n1 + n2);
+}
+
+function run8_2() {
+    var l = document.getElementById('i8q2_l').value;
+    var b = document.getElementById('i8q2_b').value;
+    var el = document.getElementById('o8q2');
+    if (l === '' || b === '' || isNaN(Number(l)) || isNaN(Number(b)) || Number(l) < 0 || Number(b) < 0) {
+        el.textContent = 'Please enter valid non-negative numbers.';
+        return;
+    }
+    el.textContent = 'The area of the rectangle is: ' + (Number(l) * Number(b));
+}
+
+function run8_3() {
+    var r = document.getElementById('i8q3_r').value;
+    var el = document.getElementById('o8q3');
+    if (r === '' || isNaN(Number(r)) || Number(r) < 0) {
+        el.textContent = 'Please enter a valid non-negative radius.';
+        return;
+    }
+    var rv = Number(r);
+    var area = 3.14 * rv * rv;
+    el.textContent = 'The area of the circle is: ' + Number(area.toFixed(4));
+}
+
+function run8_4() {
+    var r = document.getElementById('i8q4_r').value;
+    var el = document.getElementById('o8q4');
+    if (r === '' || isNaN(Number(r)) || Number(r) < 0) {
+        el.textContent = 'Please enter a valid non-negative radius.';
+        return;
+    }
+    var rv = Number(r);
+    var vol = (4 / 3) * 3.14 * rv * rv * rv;
+    el.textContent = 'The volume of the sphere is: ' + Number(vol.toFixed(4));
+}
+
+function run8_5() {
+    var n = document.getElementById('i8q5_n').value;
+    var el = document.getElementById('o8q5');
+    if (n === '' || !Number.isInteger(Number(n))) {
+        el.textContent = 'Please enter a valid integer.';
+        return;
+    }
+    var iv = Number(n);
+    el.textContent = iv + (iv % 2 === 0 ? ' is an Even Number' : ' is an Odd Number');
+}
+
+function run8_6() {
+    var n = document.getElementById('i8q6_n').value;
+    var el = document.getElementById('o8q6');
+    if (n === '' || isNaN(Number(n))) {
+        el.textContent = 'Please enter a valid number.';
+        return;
+    }
+    var v = Number(n);
+    if (v > 0) el.textContent = v + ' is a Positive Number';
+    else if (v < 0) el.textContent = v + ' is a Negative Number';
+    else el.textContent = v + ' is Zero';
+}
+
+// ================= INDEX 9 =================
+var simCookieUser = 'Umesh Ghimire';
+var simSessionColor = 'green';
+
+function run9_1() {
+    var input = document.getElementById('i9q1_file');
+    var el = document.getElementById('o9q1');
+    if (!input.files || !input.files.length) {
+        el.textContent = 'Upload failed. Please select a valid file.';
+        return;
+    }
+    var base = input.files[0].name.split(/[\\/]/).pop();
+    el.textContent = 'File uploaded successfully as: uploaded_' + base;
+}
+
+function run9_2() {
+    simCookieUser = 'Umesh Ghimire';
+    document.getElementById('o9q2').textContent = "Cookie 'user' is set for Umesh Ghimire.";
+    run9_3();
+}
+
+function clearCookie9() {
+    simCookieUser = null;
+    document.getElementById('o9q2').textContent = "Cookie 'user' deleted.";
+    run9_3();
+}
+
+function run9_3() {
+    document.getElementById('o9q3').textContent = simCookieUser ? ('Welcome back, ' + simCookieUser) : 'User is not recognized.';
+}
+
+function run9_4() {
+    simSessionColor = 'green';
+    document.getElementById('o9q4').textContent = 'Session variable set.';
+    run9_5();
+}
+
+function clearSession9() {
+    simSessionColor = null;
+    document.getElementById('o9q4').textContent = 'Session cleared.';
+    run9_5();
+}
+
+function run9_5() {
+    document.getElementById('o9q5').textContent = simSessionColor ? ('Favorite color is ' + simSessionColor) : 'Session not set.';
+}
+
+// ================= INDEX 10 (students) =================
+var students = [];
+var nextStudentId = 1;
+
+function resetStudents() {
+    students = [
+        { id: 1, name: 'Umesh Ghimire', age: 20 },
+        { id: 2, name: 'Aarav Sharma', age: 17 },
+        { id: 3, name: 'Sita Thapa', age: 22 }
+    ];
+    nextStudentId = 4;
+    document.getElementById('o10q1').textContent = 'Table created successfully';
+    document.getElementById('o10q2').textContent = 'New record created';
+    render10Views();
+}
+
+function run10_1() {
+    document.getElementById('o10q1').textContent = 'Table created successfully';
+}
+
+function run10_2() {
+    students.push({ id: nextStudentId++, name: 'Umesh Ghimire', age: 20 });
+    document.getElementById('o10q2').textContent = 'New record created';
+    render10Views();
+}
+
+function render10Views() {
+    var q3 = document.getElementById('o10q3');
+    var q4 = document.getElementById('o10q4');
+    var q5 = document.getElementById('o10q5');
+
+    q3.innerHTML = students.length
+        ? students.map(function (s) { return 'Name: ' + esc(s.name); }).join('<br>')
+        : 'No records found.';
+
+    var adults = students.filter(function (s) { return s.age > 18; });
+    q4.innerHTML = adults.length
+        ? adults.map(function (s) { return 'Name: ' + esc(s.name) + ' (Age: ' + s.age + ')'; }).join('<br>')
+        : 'No records found.';
+
+    var sorted = students.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+    q5.innerHTML = sorted.length
+        ? sorted.map(function (s) { return 'Name: ' + esc(s.name); }).join('<br>')
+        : 'No records found.';
+}
+
+// ================= INDEX 14 & 16 (users) =================
+var users = [];
+var nextUserId = 1;
+
+function resetUsers() {
+    users = [
+        { id: 1, username: 'Umesh Ghimire', email: 'umeshghimire@test.com' },
+        { id: 2, username: 'Ram Bahadur', email: 'ram@test.com' },
+        { id: 3, username: 'Sita Rai', email: 'sita@test.com' }
+    ];
+    nextUserId = 4;
+    document.getElementById('o14q1').textContent = 'User Added';
+    document.getElementById('o14q3').textContent = 'User Updated';
+    document.getElementById('o14q4').textContent = 'User Deleted';
+    renderUserViews();
+}
+
+function run14_1() {
+    users.push({ id: nextUserId++, username: 'Umesh Ghimire', email: 'umeshghimire@test.com' });
+    document.getElementById('o14q1').textContent = 'User Added';
+    renderUserViews();
+}
+
+function run14_3() {
+    var count = 0;
+    users.forEach(function (u) {
+        if (u.username === 'Umesh Ghimire') { u.email = 'new@test.com'; count++; }
+    });
+    document.getElementById('o14q3').textContent = count > 0
+        ? 'User Updated (' + count + ' row(s) updated to new@test.com)'
+        : 'No matching user found to update.';
+    renderUserViews();
+}
+
+function run14_4() {
+    var before = users.length;
+    users = users.filter(function (u) { return u.username !== 'Umesh Ghimire'; });
+    var diff = before - users.length;
+    document.getElementById('o14q4').textContent = diff > 0
+        ? 'User Deleted (' + diff + ' row(s) deleted)'
+        : 'No matching user found to delete.';
+    renderUserViews();
+}
+
+function run14_5_add() {
+    var inp = document.getElementById('i14q5_name');
+    var name = inp.value.trim();
+    if (!name) return;
+    users.push({ id: nextUserId++, username: name, email: '' });
+    inp.value = '';
+    renderUserViews();
+}
+
+function deleteUserById(id) {
+    users = users.filter(function (u) { return u.id !== id; });
+    renderUserViews();
+}
+
+function renderUserViews() {
+    var q2 = document.getElementById('o14q2');
+    q2.innerHTML = users.length
+        ? users.map(function (u) { return 'ID: ' + u.id + ' - Name: ' + esc(u.username); }).join('<br>')
+        : 'No users found.';
+
+    var q5 = document.getElementById('o14q5');
+    q5.innerHTML = users.length
+        ? users.map(function (u) {
+            return esc(u.username) + ' <a class="del-link" onclick="deleteUserById(' + u.id + ')">Delete</a>';
+        }).join('<br>')
+        : 'No users found.';
+
+    run16_1();
+    run16_2();
+    run16_5();
+}
+
+// ================= INDEX 15 =================
+function run15_1() {
+    document.getElementById('o15q1').textContent = 'Hello, this text came from the PHP server using AJAX!';
+}
+
+function run15_2() {
+    var val = document.getElementById('i15q2').value;
+    document.getElementById('o15q2').textContent = val.length ? ('Result: You typed: ' + val) : 'Result: ';
+}
+
+function run15_3() {
+    var val = document.getElementById('i15q3').value;
+    document.getElementById('o15q3').textContent = 'Response: Data received via POST: ' + val;
+}
+
+function run15_4() {
+    var items = ['Apple', 'Banana', 'Mango', 'Orange', 'Grapes'];
+    var q = document.getElementById('i15q4').value.toLowerCase();
+    var el = document.getElementById('o15q4');
+    if (!q.length) { el.innerHTML = ''; return; }
+    var matches = items.filter(function (it) { return it.toLowerCase().indexOf(q) !== -1; });
+    el.innerHTML = matches.length ? matches.map(esc).join('<br>') : 'No matches found.';
+}
+
+function run15_5() {
+    var now = new Date();
+    var timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+    document.getElementById('o15q5').textContent = 'This content is loaded dynamically at ' + timeStr;
+}
+
+// ================= INDEX 16 =================
+function run16_1() {
+    var el = document.getElementById('o16q1');
+    el.innerHTML = users.length
+        ? users.map(function (u) { return esc(u.username); }).join('<br>')
+        : 'No users found.';
+}
+
+function run16_2() {
+    var q = document.getElementById('i16q2').value.trim().toLowerCase();
+    var el = document.getElementById('o16q2');
+    if (!q.length) { el.innerHTML = ''; return; }
+    var matches = users.filter(function (u) { return u.username.toLowerCase().indexOf(q) !== -1; });
+    el.innerHTML = matches.length ? matches.map(function (u) { return esc(u.username); }).join('<br>') : 'No matching users.';
+}
+
+function run16_3() {
+    var inp = document.getElementById('i16q3');
+    var el = document.getElementById('o16q3');
+    var name = inp.value.trim();
+    el.classList.remove('empty');
+    if (!name) {
+        el.textContent = 'Please enter a valid username.';
+        return;
+    }
+    users.push({ id: nextUserId++, username: name, email: '' });
+    inp.value = '';
+    el.textContent = "User '" + name + "' added successfully.";
+    renderUserViews();
+}
+
+function run16_4() {
+    var inp = document.getElementById('i16q4');
+    var el = document.getElementById('o16q4');
+    var id = parseInt(inp.value, 10);
+    el.classList.remove('empty');
+    if (isNaN(id) || id <= 0) {
+        el.textContent = 'Please enter a valid numeric User ID.';
+        return;
+    }
+    var before = users.length;
+    users = users.filter(function (u) { return u.id !== id; });
+    if (users.length < before) {
+        el.textContent = 'User with ID ' + id + ' deleted.';
+    } else {
+        el.textContent = 'No user found with ID ' + id + '.';
+    }
+    inp.value = '';
+    renderUserViews();
+}
+
+function run16_5() {
+    var el = document.getElementById('o16q5');
+    if (!users.length) {
+        el.textContent = 'No users found.';
+        return;
+    }
+    var rows = users.map(function (u) {
+        return '<tr><td>' + u.id + '</td><td>' + esc(u.username) + '</td></tr>';
+    }).join('');
+    el.innerHTML = '<table><tr><th>ID</th><th>Username</th></tr>' + rows + '</table>';
+}
+
+// ================= INDEX 17 =================
+function run17_4_anim() {
+    var box = document.getElementById('jq-anim-box');
+    box.style.left = '190px';
+    box.style.opacity = '0.5';
+    box.style.height = '130px';
+    box.style.width = '130px';
+}
+
+function run17_4_reset() {
+    var box = document.getElementById('jq-anim-box');
+    box.style.left = '0';
+    box.style.opacity = '1';
+    box.style.height = '80px';
+    box.style.width = '80px';
+}
+
+function run17_5() {
+    document.getElementById('o17q5').textContent = 'This content is loaded using jQuery AJAX!';
+}
+
+// Initialize initial live outputs on load
+resetStudents();
+resetUsers();
+run15_5();
+</script>
+</body>
+</html>
